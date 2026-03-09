@@ -1,0 +1,261 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff6ef,#ffe2cc);
+min-height:100vh;
+}
+body{
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+/* page backgrounds */
+
+.home{
+background-image:url("images/bg-home.jpg");
+}
+
+.menu-page{
+background-image:url("images/bg-menu.jpg");
+}
+
+.cart-page{
+background-image:url("images/bg-cart.jpg");
+}
+
+.bill-page{
+background-image:url("images/bg-bill.jpg");
+}
+
+.fun-page{
+background-image:url("images/bg-fun.jpg");
+}
+
+.thankyou-page{
+background-image:url("images/bg-thankyou.jpg");
+}
+
+/* overlay to keep text readable */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.85);
+z-index:-1;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(90deg,#ff6b00,#ff8c42);
+color:white;
+padding:20px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1{
+font-size:32px;
+letter-spacing:1px;
+}
+
+nav{
+margin-top:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 12px;
+font-weight:600;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffe5d0;
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+margin-top:40px;
+}
+
+/* CATEGORY TITLE */
+
+h2{
+margin-top:30px;
+margin-bottom:10px;
+color:#333;
+border-left:6px solid #ff6b00;
+padding-left:10px;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:15px;
+}
+
+/* MENU CARD */
+
+.menu-item{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 18px rgba(0,0,0,0.15);
+transition:transform 0.25s, box-shadow 0.25s;
+}
+
+.menu-item:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* IMAGE */
+
+.menu-item img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+/* CARD CONTENT */
+
+.menu-item h3{
+font-size:18px;
+margin:10px;
+}
+
+.menu-item p{
+margin:0 10px;
+font-weight:bold;
+color:#ff6b00;
+}
+
+/* BUTTON */
+
+.menu-item button{
+margin:10px;
+padding:8px 14px;
+border:none;
+background:linear-gradient(90deg,#ff6b00,#ff8c42);
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.menu-item button:hover{
+transform:scale(1.05);
+}
+
+/* TABLE */
+
+table{
+width:80%;
+margin:auto;
+margin-top:40px;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+th{
+background:#ff6b00;
+color:white;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+/* BUTTONS */
+
+button{
+background:linear-gradient(90deg,#ff6b00,#ff8c42);
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* CENTER TEXT */
+
+.center{
+text-align:center;
+margin-top:40px;
+}
+
+/* FUNZONE CARD */
+
+.fun-card{
+background:white;
+padding:25px;
+margin:30px auto;
+width:350px;
+border-radius:15px;
+box-shadow:0 8px 18px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.fun-card button{
+margin:5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header h1{
+font-size:24px;
+}
+
+nav a{
+display:block;
+margin:6px 0;
+}
+
+.menu-grid{
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+}
+
+table{
+width:95%;
+}
+
+.fun-card{
+width:90%;
+}
+
+}

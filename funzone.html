@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fun Zone</title>
+
+<style>
+
+body{
+text-align:center;
+font-family:Arial, sans-serif;
+background-image:url("images/bg-fun.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+min-height:100vh;
+color:rgb(53, 51, 51);
+margin:0;
+padding:20px;
+}
+h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.game-box{
+background:rgba(100, 82, 79, 0.65);
+padding:20px;
+margin:25px auto;
+width:450px;
+border-radius:12px;
+}
+
+button{
+padding:10px 20px;
+margin:8px;
+font-size:16px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+}
+
+button:hover{
+background:#ffcc00;
+}
+
+#gameArea{
+width:350px;
+height:350px;
+border:2px solid white;
+margin:auto;
+position:relative;
+overflow:hidden;
+background:rgba(255,255,255,0.1);
+}
+
+#basket{
+width:80px;
+height:20px;
+background:yellow;
+position:absolute;
+bottom:10px;
+left:140px;
+}
+
+.pizza{
+position:absolute;
+font-size:30px;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:10px;
+justify-content:center;
+margin-top:10px;
+}
+
+.card{
+width:80px;
+height:80px;
+background:#333;
+font-size:35px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+border-radius:6px;
+}
+
+.hidden{
+color:transparent;
+}
+
+#burgerStack{
+font-size:40px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Restaurant Fun Zone 🎮</h1>
+
+<a href="index.html">
+<button>⬅ Back to Home</button>
+</a>
+
+<!-- Catch Pizza Game -->
+
+<div class="game-box">
+
+<h2>🍕 Catch The Pizza</h2>
+<p>Use LEFT and RIGHT arrow keys to catch the pizza!</p>
+
+<div id="gameArea">
+<div id="basket"></div>
+</div>
+
+<p>Score: <span id="score">0</span></p>
+
+<button onclick="startGame()">Start Game</button>
+<button onclick="endGame()">End Game</button>
+
+</div>
+
+<!-- Emoji Quiz -->
+
+<div class="game-box">
+
+<h2>🤔 Guess The Food Emoji</h2>
+
+<p id="emojiQuestion">Press New Question</p>
+
+<input type="text" id="answer" placeholder="Enter food name">
+
+<br>
+
+<button onclick="checkAnswer()">Submit</button>
+<button onclick="newQuestion()">New Question</button>
+
+<p id="result"></p>
+
+</div>
+
+<!-- Memory Game -->
+
+<div class="game-box">
+
+<h2>🧠 Food Memory Game</h2>
+
+<div class="memory-grid" id="memoryGrid"></div>
+
+<button onclick="startMemory()">Start Memory Game</button>
+
+</div>
+
+<!-- Spin Wheel -->
+
+<div class="game-box">
+
+<h2>🎡 Spin The Food Wheel</h2>
+
+<p id="wheelResult">Press spin!</p>
+
+<button onclick="spinWheel()">SPIN</button>
+
+</div>
+
+<!-- Burger Builder -->
+
+<div class="game-box">
+
+<h2>🍔 Burger Builder</h2>
+
+<p>Build your burger!</p>
+
+<button onclick="addItem('🍞')">Bun</button>
+<button onclick="addItem('🥩')">Patty</button>
+<button onclick="addItem('🧀')">Cheese</button>
+<button onclick="addItem('🥬')">Lettuce</button>
+
+<p id="burgerStack"></p>
+
+<button onclick="clearBurger()">Reset Burger</button>
+
+</div>
+
+<script>
+
+/* Catch Pizza Game */
+
+let score=0
+let gameRunning=false
+let pizzaInterval
+
+let basket=document.getElementById("basket")
+let gameArea=document.getElementById("gameArea")
+
+document.addEventListener("keydown",function(e){
+
+let left=basket.offsetLeft
+
+if(e.key=="ArrowLeft" && left>0)
+basket.style.left=left-30+"px"
+
+if(e.key=="ArrowRight" && left<270)
+basket.style.left=left+30+"px"
+
+})
+
+function createPizza(){
+
+if(!gameRunning) return
+
+let pizza=document.createElement("div")
+pizza.classList.add("pizza")
+pizza.innerHTML="🍕"
+
+pizza.style.left=Math.random()*300+"px"
+pizza.style.top="0px"
+
+gameArea.appendChild(pizza)
+
+let fall=setInterval(function(){
+
+pizza.style.top=pizza.offsetTop+5+"px"
+
+if(pizza.offsetTop>330){
+
+if(Math.abs(pizza.offsetLeft-basket.offsetLeft)<60){
+score++
+document.getElementById("score").innerText=score
+}
+
+pizza.remove()
+clearInterval(fall)
+
+}
+
+},50)
+
+}
+
+function startGame(){
+
+if(gameRunning) return
+
+gameRunning=true
+score=0
+document.getElementById("score").innerText=0
+
+pizzaInterval=setInterval(createPizza,1000)
+
+}
+
+function endGame(){
+
+gameRunning=false
+clearInterval(pizzaInterval)
+
+alert("Game Over! Your score: "+score)
+
+}
+
+/* Emoji Quiz */
+
+let foods=[
+{emoji:"🍔",answer:"burger"},
+{emoji:"🍕",answer:"pizza"},
+{emoji:"🍟",answer:"fries"},
+{emoji:"🍩",answer:"donut"},
+{emoji:"🌮",answer:"taco"},
+{emoji:"🍣",answer:"sushi"}
+]
+
+let current
+
+function newQuestion(){
+
+current=foods[Math.floor(Math.random()*foods.length)]
+
+document.getElementById("emojiQuestion").innerText="Guess: "+current.emoji
+document.getElementById("result").innerText=""
+
+}
+
+function checkAnswer(){
+
+let user=document.getElementById("answer").value.toLowerCase()
+
+if(user==current.answer)
+document.getElementById("result").innerText="✅ Correct!"
+
+else
+document.getElementById("result").innerText="❌ Try again!"
+
+}
+
+/* Memory Game */
+
+let icons=["🍕","🍔","🍟","🍕","🍔","🍟","🍩","🍩"]
+let first=null
+
+function startMemory(){
+
+let grid=document.getElementById("memoryGrid")
+grid.innerHTML=""
+
+icons.sort(()=>0.5-Math.random())
+
+icons.forEach(icon=>{
+
+let card=document.createElement("div")
+card.className="card hidden"
+card.innerText=icon
+
+card.onclick=function(){
+
+card.classList.remove("hidden")
+
+if(!first){
+first=card
+}else{
+
+if(first.innerText!=card.innerText){
+
+setTimeout(()=>{
+first.classList.add("hidden")
+card.classList.add("hidden")
+first=null
+},600)
+
+}else{
+first=null
+}
+
+}
+
+}
+
+grid.appendChild(card)
+
+})
+
+}
+
+/* Spin Wheel */
+
+let wheelFoods=["Pizza","Burger","Fries","Pasta","Taco","Ice Cream"]
+
+function spinWheel(){
+
+let result=wheelFoods[Math.floor(Math.random()*wheelFoods.length)]
+
+document.getElementById("wheelResult").innerText="You got: "+result
+
+}
+
+/* Burger Builder */
+
+function addItem(item){
+document.getElementById("burgerStack").innerText+=item
+}
+
+function clearBurger(){
+document.getElementById("burgerStack").innerText=""
+}
+
+</script>
+
+</body>
+</html>
